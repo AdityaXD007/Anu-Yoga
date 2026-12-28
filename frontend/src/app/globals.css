@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* Design tokens: change a colour or size here and it changes everywhere. */
+@theme {
+  --color-forest: #24483b;
+  --color-forest-dark: #1b382e;
+  --color-mist: #eaf1ea;
+  --color-cream: #f8f7f2;
+  --color-ink: #292f2d;
+  --color-body: #52635b;
+  --color-sage: #9bbbaa;
+  --color-line: #dde3dc;
+  --color-error: #9b2c1f;
+
+  --radius-card: 4px;
+
+  --text-label: 0.6875rem;
+  /* 36px up to 768px wide, growing smoothly to 64px at 1440px. */
+  --text-hero: clamp(2.25rem, 4.1667vw + 0.25rem, 4rem);
+  --text-section: clamp(2.25rem, 4vw + 0.5rem, 3.5rem);
+}
+
+/* The font files are loaded in app/layout.tsx. */
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+
+  /* The dark green outline cannot be seen on dark green sections. */
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Page width: 1216px of content plus side padding. */
+@utility container-page {
+  width: 100%;
+  max-width: 79rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@utility section-space {
+  padding-block: 3.5rem;
+
+  @media (width >= 48rem) {
+    padding-block: 5rem;
+  }
+}
+
+/* Small uppercase label above headings. */
+@utility label {
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+/* Hero height from tablets up: about 80% of the screen, 520px to 720px.
+   The 70vw limit keeps the video narrow enough on upright tablets that her
+   whole head stays on screen. */
+@utility hero-size {
+  --hero-height: clamp(32.5rem, min(80svh, 70vw), 45rem);
+
+  @media (width >= 48rem) {
+    min-height: var(--hero-height);
+  }
+}
+
+/* The box around the hero poster and video. It keeps the video's own 16:9
+   shape, so nothing is stretched, and starts at the top, so her head shows.
+   Phones: centred in the upper part of the hero.
+   Tablets up: flipped, and moved so that she (the middle of the video) sits
+   75% of the way across. The mask hides the video's left edge. */
+@utility hero-media {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 49.8rem;
+  aspect-ratio: 16 / 9;
+  transform: translateX(-50%);
+
+  @media (width >= 48rem) {
+    left: 75%;
+    width: max(100%, var(--hero-height) * 16 / 9);
+    transform: translateX(-50%) scaleX(-1);
+    /* "to left" because the flip also flips the mask. */
+    mask-image: linear-gradient(to left, transparent, #000 20%);
+  }
+}
+
+/* Cream fade behind the text only.
+   Phones: solid at the bottom, clear over her face.
+   Tablets up: 90% on the left, still strong where the text ends, and clear
+   from 65% across. */
+@utility hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(248 247 242 / 0) 11rem,
+    rgb(248 247 242 / 0.85) 16rem,
+    rgb(248 247 242 / 1) 27rem
+  );
+
+  @media (width >= 48rem) {
+    background: linear-gradient(
+      to right,
+      rgb(248 247 242 / 0.9) 30%,
+      rgb(248 247 242 / 0.8) 46%,
+      rgb(248 247 242 / 0) 65%
+    );
+  }
+}

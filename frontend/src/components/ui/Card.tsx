@@ -1,0 +1,37 @@
+import Image from "next/image";
+
+type CardProps = {
+  children: React.ReactNode;
+  image?: string;
+  alt?: string;
+  /** Which part of the photo stays visible when it is cropped. */
+  imagePosition?: string;
+};
+
+/** White card. It fills its grid cell, so cards in a row have equal height. */
+export function Card({ children, image, alt = "", imagePosition }: CardProps) {
+  return (
+    <article className="flex h-full flex-col overflow-hidden rounded-card border border-line bg-white transition-colors hover:border-sage">
+      {image && (
+        <div className="relative aspect-[4/3] shrink-0">
+          <Image
+            src={image}
+            alt={alt}
+            fill
+            sizes="(min-width: 1280px) 390px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover"
+            style={{ objectPosition: imagePosition }}
+          />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-6 lg:p-7">{children}</div>
+    </article>
+  );
+}
+
+/** 1 column on phones, 2 on tablets, 3 on desktops. */
+export function CardGrid({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{children}</div>
+  );
+}
