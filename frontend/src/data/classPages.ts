@@ -1,15 +1,6 @@
 import { allClasses } from "@/data/classes";
+import { email, fullName, phone, type EnquiryField } from "@/data/formFields";
 import { answerPlaceholder } from "@/data/pricing";
-
-export type EnquiryField = {
-  name: string;
-  label: string;
-  type?: "text" | "email" | "tel";
-  autoComplete?: string;
-  required?: boolean;
-  /** A tall box over the full width, for longer text. */
-  multiline?: boolean;
-};
 
 export type ClassPage = {
   title: string;
@@ -60,25 +51,6 @@ const photos = {
   kidsFamily: photoOf("/classes/kids-family"),
 };
 
-const fullName: EnquiryField = {
-  name: "name",
-  label: "Full Name",
-  autoComplete: "name",
-  required: true,
-};
-const email: EnquiryField = {
-  name: "email",
-  label: "Email Address",
-  type: "email",
-  autoComplete: "email",
-  required: true,
-};
-const phone: EnquiryField = {
-  name: "phone",
-  label: "Phone Number",
-  type: "tel",
-  autoComplete: "tel",
-};
 const details: EnquiryField = {
   name: "details",
   label: "Additional Details",

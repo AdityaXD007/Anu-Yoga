@@ -1,0 +1,53 @@
+import { Card } from "@/components/ui/Card";
+import { PageHeading } from "@/components/ui/PageHeading";
+import { TextLink } from "@/components/ui/TextLink";
+
+type NumberedCardsProps = {
+  label: React.ReactNode;
+  title: string;
+  /** White background instead of cream. */
+  onWhite?: boolean;
+  items: {
+    title: string;
+    description: string;
+    link?: { label: string; href: string };
+  }[];
+};
+
+/** Section with a heading and cards numbered 01, 02, 03... */
+export function NumberedCards({
+  label,
+  title,
+  onWhite = false,
+  items,
+}: NumberedCardsProps) {
+  // An even number of cards looks best in two columns, three in three.
+  const columns = items.length % 2 === 0 ? "" : "lg:grid-cols-3";
+
+  return (
+    <section className={onWhite ? "bg-white" : ""}>
+      <div className="container-page py-14 md:py-19">
+        <PageHeading label={label} title={title} />
+        <div
+          className={`mt-[34px] grid gap-x-[22px] gap-y-6 md:grid-cols-2 md:gap-y-[34px] ${columns}`}
+        >
+          {items.map((item, index) => (
+            <Card key={item.title} compact hasLink={Boolean(item.link)}>
+              <p className="label-small text-forest">0{index + 1}</p>
+              <h3 className="mt-2 text-[2.125rem]">{item.title}</h3>
+              <p className="mt-2 text-sm leading-[22px]">{item.description}</p>
+              {item.link && (
+                <TextLink
+                  href={item.link.href}
+                  className="mt-2 max-md:min-h-11 pointer-coarse:min-h-11"
+                >
+                  {item.link.label}
+                </TextLink>
+              )}
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

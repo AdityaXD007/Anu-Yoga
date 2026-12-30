@@ -2,10 +2,14 @@
 
 import { useId, useState } from "react";
 import { SubmitButton } from "@/components/ui/Button";
-import type { EnquiryField } from "@/data/classPages";
+import type { EnquiryField } from "@/data/formFields";
 import { isValidEmail } from "@/lib/email";
 
-type EnquiryFormProps = { title: string; fields: EnquiryField[] };
+type EnquiryFormProps = {
+  title: string;
+  fields: EnquiryField[];
+  submitLabel?: string;
+};
 
 /** Returns what is wrong with a field, or undefined when it is fine. */
 function findError(field: EnquiryField, value: string): string | undefined {
@@ -17,7 +21,11 @@ function findError(field: EnquiryField, value: string): string | undefined {
   }
 }
 
-export function EnquiryForm({ title, fields }: EnquiryFormProps) {
+export function EnquiryForm({
+  title,
+  fields,
+  submitLabel = "Submit enquiry",
+}: EnquiryFormProps) {
   const id = useId();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
@@ -80,7 +88,10 @@ export function EnquiryForm({ title, fields }: EnquiryFormProps) {
           }`;
 
           return (
-            <div key={field.name} className={field.multiline ? "md:col-span-2" : ""}>
+            <div
+              key={field.name}
+              className={field.multiline || field.wide ? "md:col-span-2" : ""}
+            >
               <label
                 htmlFor={inputProps.id}
                 className="mb-[7px] block text-xs leading-[18px] font-semibold text-ink"
@@ -108,7 +119,7 @@ export function EnquiryForm({ title, fields }: EnquiryFormProps) {
           );
         })}
       </div>
-      <SubmitButton className="mt-[17px]">Submit enquiry</SubmitButton>
+      <SubmitButton className="mt-[17px]">{submitLabel}</SubmitButton>
       <p role="status" className="text-sm text-ink not-empty:mt-3">
         {message}
       </p>
