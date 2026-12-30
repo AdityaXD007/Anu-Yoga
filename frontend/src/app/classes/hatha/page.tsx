@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/ui/ComingSoon";
+import { ClassDetail } from "@/components/classes/ClassDetail";
+import { hathaPage } from "@/data/classPages";
 
-export const metadata: Metadata = { title: "Hatha Yoga" };
+export const metadata: Metadata = {
+  title: "Hatha Yoga",
+  description: hathaPage.metaDescription,
+};
 
 export default function HathaPage() {
-  return <ComingSoon title="Hatha Yoga" />;
+  return <ClassDetail page={hathaPage} />;
 }

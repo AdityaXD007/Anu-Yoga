@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/ui/ComingSoon";
+import { ClassDetail } from "@/components/classes/ClassDetail";
+import { kidsFamilyPage } from "@/data/classPages";
 
-export const metadata: Metadata = { title: "Kids Yoga and Family Yoga" };
+export const metadata: Metadata = {
+  title: "Kids Yoga and Family Yoga",
+  description: kidsFamilyPage.metaDescription,
+};
 
 export default function KidsFamilyPage() {
-  return <ComingSoon title="Kids Yoga and Family Yoga" />;
+  return <ClassDetail page={kidsFamilyPage} />;
 }

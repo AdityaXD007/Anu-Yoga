@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/ui/ComingSoon";
+import { ClassDetail } from "@/components/classes/ClassDetail";
+import { virtualPage } from "@/data/classPages";
 
-export const metadata: Metadata = { title: "Virtual Yoga Classes" };
+export const metadata: Metadata = {
+  title: "Virtual Yoga Classes",
+  description: virtualPage.metaDescription,
+};
 
-export default function VirtualClassesPage() {
-  return <ComingSoon title="Virtual Yoga Classes" />;
+export default function VirtualPage() {
+  return <ClassDetail page={virtualPage} />;
 }

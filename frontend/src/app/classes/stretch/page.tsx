@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/ui/ComingSoon";
+import { ClassDetail } from "@/components/classes/ClassDetail";
+import { stretchPage } from "@/data/classPages";
 
-export const metadata: Metadata = { title: "Stretch Yoga" };
+export const metadata: Metadata = {
+  title: "Stretch Yoga",
+  description: stretchPage.metaDescription,
+};
 
 export default function StretchPage() {
-  return <ComingSoon title="Stretch Yoga" />;
+  return <ClassDetail page={stretchPage} />;
 }

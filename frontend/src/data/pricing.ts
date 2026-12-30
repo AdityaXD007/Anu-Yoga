@@ -10,7 +10,7 @@ export type Plan = {
 };
 
 const pricePlaceholder = "NPR [Editable price field]";
-const answerPlaceholder = "Answer to be added by the studio.";
+export const answerPlaceholder = "Answer to be added by the studio.";
 
 const purchaseLink = { label: "View purchase options", href: "/book" };
 const enquiryLink = { label: "Enquire about pricing", href: "/contact" };

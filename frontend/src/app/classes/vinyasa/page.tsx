@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/ui/ComingSoon";
+import { ClassDetail } from "@/components/classes/ClassDetail";
+import { vinyasaPage } from "@/data/classPages";
 
-export const metadata: Metadata = { title: "Vinyasa Yoga" };
+export const metadata: Metadata = {
+  title: "Vinyasa Yoga",
+  description: vinyasaPage.metaDescription,
+};
 
 export default function VinyasaPage() {
-  return <ComingSoon title="Vinyasa Yoga" />;
+  return <ClassDetail page={vinyasaPage} />;
 }
