@@ -75,8 +75,8 @@ export function EnquiryForm({ title, fields }: EnquiryFormProps) {
             onChange: () => clearError(field.name),
           };
           // 16px text on phones and tablets stops iPhones from zooming in.
-          const inputClass = `block w-full rounded-card border bg-white px-[15px] text-base text-ink placeholder:text-body lg:text-xs ${
-            error ? "border-error" : "border-line-active"
+          const inputClass = `block w-full rounded-card border bg-white px-[15px] text-base text-ink transition-colors duration-200 placeholder:text-body lg:text-xs ${
+            error ? "border-error" : "border-line-active hover:border-sage"
           }`;
 
           return (

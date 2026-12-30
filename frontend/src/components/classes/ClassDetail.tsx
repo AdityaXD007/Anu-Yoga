@@ -20,7 +20,7 @@ export function ClassDetail({ page }: { page: ClassPage }) {
   return (
     <>
       <section className="bg-mist">
-        <div className="container-page grid items-center gap-8 py-12 md:min-h-[424px] md:grid-cols-2 md:py-[68px] lg:gap-12">
+        <div className="container-page grid items-center gap-8 py-12 md:py-[68px] min-[900px]:min-h-[424px] min-[900px]:grid-cols-2 lg:gap-12">
           <div>
             <p className="label-small text-forest">
               <span className="normal-case">{site.name}</span> / The practice
@@ -33,15 +33,15 @@ export function ClassDetail({ page }: { page: ClassPage }) {
               {enquiry ? "Start an enquiry" : "Book a class"}
             </ButtonLink>
           </div>
-          <div className="relative aspect-video overflow-hidden rounded-card xl:aspect-[2/1]">
+          <div className="group/photo relative aspect-video overflow-hidden rounded-card xl:aspect-[2/1]">
             <Image
               src={page.photo.image}
               alt={page.photo.alt}
               fill
-              sizes={photoSizes}
+              sizes="(min-width: 1280px) 590px, (min-width: 900px) 50vw, 100vw"
               loading="eager"
               fetchPriority="high"
-              className="object-cover"
+              className="object-cover transition-transform duration-300 motion-safe:group-hover/photo:scale-[1.03]"
               style={{ objectPosition: page.photo.imagePosition }}
             />
           </div>
