@@ -6,20 +6,33 @@ type CardProps = {
   alt?: string;
   /** Which part of the photo stays visible when it is cropped. */
   imagePosition?: string;
+  /** Set when the card contains a link: it then lifts under the mouse. */
+  hasLink?: boolean;
 };
 
+const hoverClass =
+  "transition-[translate,box-shadow] duration-300 hover:shadow-[0_8px_24px_rgb(36_72_59/0.1)] motion-safe:hover:-translate-y-1";
+
 /** White card. It fills its grid cell, so cards in a row have equal height. */
-export function Card({ children, image, alt = "", imagePosition }: CardProps) {
+export function Card({
+  children,
+  image,
+  alt = "",
+  imagePosition,
+  hasLink = false,
+}: CardProps) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-card border border-line bg-white transition-colors hover:border-sage">
+    <article
+      className={`group/card flex h-full flex-col overflow-hidden rounded-card border border-line bg-white ${hasLink ? hoverClass : ""}`}
+    >
       {image && (
-        <div className="relative aspect-[4/3] shrink-0">
+        <div className="relative aspect-[4/3] shrink-0 overflow-hidden">
           <Image
             src={image}
             alt={alt}
             fill
             sizes="(min-width: 1280px) 390px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover"
+            className={`object-cover ${hasLink ? "transition-transform duration-300 motion-safe:group-hover/card:scale-[1.04]" : ""}`}
             style={{ objectPosition: imagePosition }}
           />
         </div>

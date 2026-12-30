@@ -5,7 +5,8 @@ import { exploreLinks, practiceLinks, type NavLink } from "@/data/navigation";
 import { site } from "@/data/site";
 
 const linkClass =
-  "inline-block py-1 text-sm text-white underline-offset-4 hover:underline";
+  "inline-flex h-8 items-center text-xs font-semibold text-white transition-colors duration-200 hover:text-seafoam";
+const labelClass = "label-small font-sans text-seafoam";
 
 const socialLinks = [
   {
@@ -22,17 +23,19 @@ const socialLinks = [
   {
     name: "Facebook",
     href: site.facebook,
-    icon: <path d="M15.5 4.5H14a3 3 0 0 0-3 3V20M8 11.5h6.5" />,
+    icon: (
+      <path d="M17 3h-2.7a4.5 4.5 0 0 0-4.5 4.5v2.7H7v3.6h2.8V21h3.6v-7.2h2.7l.9-3.6h-3.6V7.5a.9.9 0 0 1 .9-.9H17Z" />
+    ),
   },
 ];
 
 function FooterLinks({ title, links }: { title: string; links: NavLink[] }) {
   return (
     <nav aria-label={title}>
-      <h2 className="label font-sans text-mist">{title}</h2>
-      <ul className="mt-4 space-y-1">
+      <h2 className={labelClass}>{title}</h2>
+      <ul className="mt-px">
         {links.map((link) => (
-          <li key={link.href}>
+          <li key={link.href} className="flex">
             <Link href={link.href} className={linkClass}>
               {link.label}
             </Link>
@@ -45,15 +48,15 @@ function FooterLinks({ title, links }: { title: string; links: NavLink[] }) {
 
 export function Footer() {
   return (
-    <footer className="on-dark bg-forest text-mist">
-      <div className="container-page pt-14 pb-8 md:pt-20">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-          <div>
+    <footer className="on-dark bg-forest text-seafoam">
+      <div className="container-page pt-[46px] pb-6">
+        <div className="grid gap-x-8 gap-y-10 pb-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="pt-[3px]">
             <Logo version="footer" />
-            <p className="mt-6 max-w-64 text-sm">
+            <p className="mt-4.5 max-w-66 text-[0.8125rem] leading-5">
               A welcoming space to move, breathe and reconnect in Nepal.
             </p>
-            <ul className="mt-6 flex gap-3">
+            <ul className="mt-3 flex gap-3.5">
               {socialLinks.map((social) => (
                 <li key={social.name}>
                   <a
@@ -63,7 +66,7 @@ export function Footer() {
                         ? social.name
                         : `${social.name} (coming soon, opens the contact page)`
                     }
-                    className="grid size-11 place-items-center rounded-full border border-sage text-white transition-colors hover:bg-forest-dark"
+                    className="grid size-[41px] place-items-center rounded-full border border-line-dark transition-colors duration-200 hover:border-seafoam hover:bg-seafoam hover:text-forest"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -73,7 +76,7 @@ export function Footer() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       aria-hidden="true"
-                      className="size-5"
+                      className="size-4.5"
                     >
                       {social.icon}
                     </svg>
@@ -87,19 +90,19 @@ export function Footer() {
           <FooterLinks title="The Practice" links={practiceLinks} />
 
           <div>
-            <h2 className="label font-sans text-mist">Find the Studio</h2>
-            <address className="mt-4 space-y-1 text-sm text-white not-italic">
-              <p className="py-1">{site.address}</p>
-              <p>
+            <h2 className={labelClass}>Find the Studio</h2>
+            <address className="mt-px text-xs text-white not-italic">
+              <p className="flex min-h-8 items-center">{site.address}</p>
+              <p className="flex h-8 items-center font-semibold">
                 {site.email ? (
                   <a href={`mailto:${site.email}`} className={linkClass}>
                     {site.email}
                   </a>
                 ) : (
-                  <span className="inline-block py-1">Studio email to be added</span>
+                  "[Studio email]"
                 )}
               </p>
-              <p>
+              <p className="flex h-8 items-center font-semibold">
                 {site.phone ? (
                   <a
                     href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}
@@ -108,26 +111,26 @@ export function Footer() {
                     {site.phone}
                   </a>
                 ) : (
-                  <span className="inline-block py-1">Studio phone to be added</span>
+                  "[Studio phone]"
                 )}
               </p>
             </address>
           </div>
         </div>
 
-        <div className="mt-14 grid items-center gap-6 border-y border-white/20 py-8 lg:grid-cols-2">
+        <div className="grid items-center gap-x-8 gap-y-5 border-y border-line-dark py-5 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <h2 className="label font-sans text-mist">Studio Letters</h2>
-            <p className="mt-2 text-sm">
+            <h2 className={labelClass}>Studio Letters</h2>
+            <p className="mt-0.5 text-xs text-white">
               Class updates, workshops and news from Nepal.
             </p>
           </div>
           <NewsletterForm onDark />
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-sm">
+        <div className="mt-7.5 flex items-center justify-between gap-4 text-xs">
           <p>© {site.name}</p>
-          <a href="#top" className={linkClass}>
+          <a href="#top" className={`${linkClass} gap-1`}>
             Back to top <span aria-hidden="true">↑</span>
           </a>
         </div>

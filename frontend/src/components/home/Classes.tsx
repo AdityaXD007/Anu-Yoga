@@ -15,7 +15,7 @@ export function Classes() {
         />
         <CardGrid>
           {yogaClasses.map((item) => (
-            <Card key={item.name} image={item.image} alt={item.alt}>
+            <Card key={item.name} image={item.image} alt={item.alt} hasLink>
               <p className="label text-forest">{item.tag}</p>
               <h3 className="mt-3 text-[2rem]">{item.name}</h3>
               <p className="mt-3">{item.description}</p>

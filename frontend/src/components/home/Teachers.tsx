@@ -20,6 +20,7 @@ export function Teachers() {
               image={teacher.image}
               alt={teacher.alt}
               imagePosition={teacher.imagePosition}
+              hasLink
             >
               <h3 className="text-[2rem]">{teacher.name}</h3>
               <p className="mt-3 mb-5">{teacher.role}</p>

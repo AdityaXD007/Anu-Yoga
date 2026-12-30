@@ -9,11 +9,16 @@ export const mainLinks: NavLink[] = [
   { label: "Studio Policy", href: "/studio-policy" },
 ];
 
-/** Links inside the "More" dropdown. */
+/** Links inside the "More" menu. */
 export const moreLinks: NavLink[] = [
+  { label: "Benefits of Yoga", href: "/benefits" },
   { label: "Our Community", href: "/community" },
-  { label: "Gallery", href: "/gallery" },
+  { label: "Pay It Forward", href: "/pay-it-forward" },
+  { label: "How to Book Classes", href: "/how-to-book" },
+  { label: "Testimonials", href: "/testimonials" },
+  { label: "Our Gallery", href: "/gallery" },
   { label: "Contact Us", href: "/contact" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export const exploreLinks: NavLink[] = [

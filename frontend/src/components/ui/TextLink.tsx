@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Arrow } from "@/components/ui/Arrow";
 
 type TextLinkProps = {
   href: string;
@@ -12,18 +13,13 @@ export function TextLink({ href, children, context, className = "" }: TextLinkPr
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center gap-2 self-start py-1 text-sm font-medium text-forest underline-offset-4 hover:underline ${className}`}
+      className={`group inline-flex items-center gap-2.5 self-start py-1 text-[0.8125rem] font-semibold text-forest ${className}`}
     >
-      <span>
+      <span className="underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:decoration-current">
         {children}
         {context && <span className="sr-only">: {context}</span>}
       </span>
-      <span
-        aria-hidden="true"
-        className="transition-transform group-hover:translate-x-1"
-      >
-        →
-      </span>
+      <Arrow />
     </Link>
   );
 }

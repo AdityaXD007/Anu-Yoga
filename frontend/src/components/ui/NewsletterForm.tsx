@@ -39,30 +39,30 @@ export function NewsletterForm({ onDark = false }: { onDark?: boolean }) {
     <form onSubmit={handleSubmit} noValidate className="w-full">
       <label
         htmlFor={`${id}-email`}
-        className={`text-sm font-medium ${onDark ? "text-white" : "text-ink"}`}
+        className={onDark ? "sr-only" : "text-sm font-medium text-ink"}
       >
         {onDark ? "Your email address" : "Email address"}
       </label>
-      <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+      <div className={`flex flex-col gap-3.5 md:flex-row md:items-center ${onDark ? "" : "mt-2"}`}>
         <input
           id={`${id}-email`}
           name="email"
           type="email"
           autoComplete="email"
-          placeholder="you@example.com"
+          placeholder={onDark ? "Your email address" : "you@example.com"}
           aria-invalid={hasError}
           aria-describedby={`${id}-message`}
           onChange={() => setMessage(null)}
-          className={`min-h-12 w-full min-w-0 rounded-card border bg-white px-4 text-base text-ink placeholder:text-body sm:flex-1 ${
-            hasError ? "border-error" : "border-[#7d8c84]"
-          }`}
+          className={`h-[47px] w-full min-w-0 shrink-0 rounded-card border bg-white px-4 text-base text-ink placeholder:text-body md:flex-1 ${
+            hasError ? "border-error" : onDark ? "border-white" : "border-[#7d8c84]"
+          } ${onDark ? "lg:text-xs" : ""}`}
         />
         <SubmitButton variant={onDark ? "sage" : "dark"}>Subscribe</SubmitButton>
       </div>
       <p
         id={`${id}-message`}
         role="status"
-        className={`mt-2 min-h-6 text-sm ${messageColor}`}
+        className={`text-sm ${onDark ? "not-empty:mt-2" : "mt-2 min-h-6"} ${messageColor}`}
       >
         {message?.text}
       </p>

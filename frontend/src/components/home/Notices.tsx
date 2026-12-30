@@ -15,7 +15,7 @@ export function Notices() {
         />
         <CardGrid>
           {notices.map((notice) => (
-            <Card key={notice.title}>
+            <Card key={notice.title} hasLink>
               <h3 className="text-[1.75rem]">{notice.title}</h3>
               <p className="mt-3 mb-5">{notice.description}</p>
               <TextLink href={notice.href} context={notice.title} className="mt-auto">

@@ -3,7 +3,7 @@
 /* Design tokens: change a colour or size here and it changes everywhere. */
 @theme {
   --color-forest: #24483b;
-  --color-forest-dark: #1b382e;
+  --color-forest-dark: #1a362c;
   --color-forest-light: #3f6b5a;
   --color-mist: #eaf1ea;
   --color-cream: #f8f7f2;
@@ -11,7 +11,11 @@
   --color-body: #52635b;
   --color-sage: #9bbbaa;
   --color-seafoam: #b9d9d0;
-  --color-line: #dde3dc;
+  --color-line: #d4dbd4;
+  /* Line under the active menu link. */
+  --color-line-active: #879782;
+  /* Lines on dark green. */
+  --color-line-dark: #527061;
   --color-error: #9b2c1f;
 
   --radius-card: 4px;
@@ -109,6 +113,15 @@
   font-size: var(--text-label);
   font-weight: 500;
   letter-spacing: 0.18em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+/* Smaller label, used in the footer and the "More" menu. */
+@utility label-small {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   line-height: 1.6;
   text-transform: uppercase;
 }

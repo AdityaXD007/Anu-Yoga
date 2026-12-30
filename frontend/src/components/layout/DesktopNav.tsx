@@ -1,91 +1,110 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { Arrow } from "@/components/ui/Arrow";
 import { mainLinks, moreLinks } from "@/data/navigation";
-import { isActivePath } from "@/lib/navigation";
+import { ariaCurrent, isActivePath } from "@/lib/navigation";
+import { useMenu } from "@/lib/useMenu";
 
+// The "after" part is the thin line. It grows from left to right.
 const itemClass =
-  "flex items-center gap-1.5 border-b py-1.5 text-sm whitespace-nowrap transition-colors hover:text-forest";
-const activeClass = "border-forest text-forest";
-const inactiveClass = "border-transparent text-ink";
+  "relative flex h-10 items-center gap-2.5 text-sm font-semibold whitespace-nowrap transition-colors duration-200 hover:text-forest after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-line-active after:transition-transform after:duration-300 hover:after:scale-x-100";
+const activeClass = "text-forest after:scale-x-100";
+const inactiveClass = "text-ink after:scale-x-0";
 
 export function DesktopNav() {
-  const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
-  const moreButton = useRef<HTMLButtonElement>(null);
+  const { pathname, isOpen, close, toggle, container, button } = useMenu();
   const isMoreActive = moreLinks.some((link) => isActivePath(pathname, link.href));
 
   return (
-    <nav aria-label="Main" className="max-lg:hidden">
-      <ul className="flex items-center gap-5 xl:gap-8">
-        {mainLinks.map((link) => {
-          const isActive = isActivePath(pathname, link.href);
-          return (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                aria-current={isActive ? "page" : undefined}
-                className={`${itemClass} ${isActive ? activeClass : inactiveClass}`}
-              >
-                {link.label}
-              </Link>
-            </li>
-          );
-        })}
-
-        <li
-          className="relative"
-          // Close when keyboard focus or a click moves outside the menu.
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
-          }}
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && isOpen) {
-              setIsOpen(false);
-              moreButton.current?.focus();
-            }
-          }}
-        >
-          <button
-            ref={moreButton}
-            type="button"
-            aria-expanded={isOpen}
-            aria-controls="more-menu"
-            onClick={() => setIsOpen(!isOpen)}
-            className={`${itemClass} ${isMoreActive ? activeClass : inactiveClass}`}
-          >
-            More
-            <svg
-              viewBox="0 0 12 12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              aria-hidden="true"
-              className={`size-3 transition-transform ${isOpen ? "rotate-180" : ""}`}
+    <nav aria-label="Main" className="ml-auto max-lg:hidden">
+      <ul className="flex items-center gap-7">
+        {mainLinks.map((link) => (
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              aria-current={ariaCurrent(pathname, link.href)}
+              className={`${itemClass} ${isActivePath(pathname, link.href) ? activeClass : inactiveClass}`}
             >
-              <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
-            </svg>
-          </button>
-          <ul
-            id="more-menu"
-            hidden={!isOpen}
-            className="absolute top-full right-0 mt-3 min-w-48 rounded-card border border-line bg-white py-2"
-          >
-            {moreLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  aria-current={isActivePath(pathname, link.href) ? "page" : undefined}
-                  onClick={() => setIsOpen(false)}
-                  className="block px-5 py-2.5 text-sm text-ink hover:bg-mist hover:text-forest aria-[current=page]:underline"
+              {link.label}
+            </Link>
+          </li>
+        ))}
+
+        <li>
+          <div ref={container} className="relative">
+            <button
+              ref={button}
+              type="button"
+              aria-expanded={isOpen}
+              aria-controls="more-menu"
+              onClick={toggle}
+              className={`${itemClass} ${isMoreActive ? activeClass : inactiveClass}`}
+            >
+              More
+              <svg
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className={`size-2.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+              >
+                <path d="m1.5 3.75 4.5 4.5 4.5-4.5" />
+              </svg>
+            </button>
+
+            <div
+              id="more-menu"
+              hidden={!isOpen}
+              // The height limit keeps the panel on short screens; it then scrolls.
+              className="absolute top-full right-0 mt-8 max-h-[calc(100dvh-7rem)] w-[335px] overflow-y-auto rounded-card border border-line bg-white p-[23px] shadow-[0_12px_32px_rgb(36_72_59/0.12)]"
+            >
+              <div className="flex items-center justify-between">
+                <p className="label-small text-forest">The Studio</p>
+                <button
+                  type="button"
+                  aria-label="Close menu"
+                  onClick={() => {
+                    close();
+                    button.current?.focus();
+                  }}
+                  className="grid size-[33px] place-items-center rounded-card border border-line text-forest transition-colors duration-200 hover:bg-mist"
                 >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+                  <svg
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                    className="size-3"
+                  >
+                    <path d="m1.5 1.5 9 9M10.5 1.5l-9 9" />
+                  </svg>
+                </button>
+              </div>
+              <p className="mt-2.5 font-serif text-[2.625rem] leading-[42px] font-medium text-ink">
+                Explore more
+              </p>
+              <ul>
+                {moreLinks.map((link) => (
+                  <li key={link.href} className="border-b border-line">
+                    <Link
+                      href={link.href}
+                      aria-current={ariaCurrent(pathname, link.href)}
+                      onClick={close}
+                      // The "before" part is the light green background.
+                      className="group relative isolate flex h-[47px] items-center justify-between pt-3 text-[0.8125rem] font-semibold text-ink before:absolute before:-inset-x-2 before:top-3 before:bottom-0 before:-z-10 before:transition-colors before:duration-200 hover:before:bg-mist aria-[current]:text-forest"
+                    >
+                      {link.label}
+                      <Arrow className="text-forest" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </li>
       </ul>
     </nav>
