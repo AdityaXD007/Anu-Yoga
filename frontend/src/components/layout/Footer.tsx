@@ -49,7 +49,7 @@ export function Footer() {
       <div className="container-page pt-14 pb-8 md:pt-20">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
-            <Logo onDark />
+            <Logo version="footer" />
             <p className="mt-6 max-w-64 text-sm">
               A welcoming space to move, breathe and reconnect in Nepal.
             </p>

@@ -20,7 +20,7 @@ export function Welcome() {
             number="01"
             label="Welcome"
             title="A space to come back to yourself"
-            description="My Company Yoga is a boutique studio and a local community. Whatever brings you to the mat, you’ll find time to move, breathe and reconnect without pressure to keep up."
+            description="AnuYoga is a boutique studio and a local community. Whatever brings you to the mat, you’ll find time to move, breathe and reconnect without pressure to keep up."
           />
           <TextLink href="/community" className="mt-6">
             Get to know our community

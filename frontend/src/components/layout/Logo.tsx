@@ -1,34 +1,42 @@
 import Link from "next/link";
 import { site } from "@/data/site";
 
-export function Logo({ onDark = false }: { onDark?: boolean }) {
+const versions = {
+  header: {
+    name: "text-2xl md:text-[1.6875rem] text-forest group-hover:text-forest-light",
+    location: "text-[0.5625rem] text-body",
+  },
+  footer: {
+    name: "text-2xl md:text-[1.5625rem] text-white group-hover:text-seafoam",
+    location: "text-[0.5rem] text-seafoam",
+  },
+};
+
+/**
+ * Text logo that links to the homepage.
+ * Each line height equals the height of that font's capital letters, so the
+ * 7px gap is measured between the letters themselves, and the header centres
+ * the letters. The link's padding makes it easier to tap, and the negative
+ * margin stops that padding from moving anything.
+ */
+export function Logo({ version }: { version: "header" | "footer" }) {
+  const styles = versions[version];
+
   return (
     <Link
       href="/"
-      className={`flex shrink-0 items-center gap-3 ${onDark ? "text-white" : "text-forest"}`}
+      aria-label={`${site.name} ${site.location}, home`}
+      className="group -my-2 flex w-fit shrink-0 flex-col items-start gap-[7px] py-2 whitespace-nowrap"
     >
-      <svg
-        viewBox="0 0 40 40"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        className="size-10 shrink-0"
+      <span
+        className={`font-serif leading-[0.63] font-medium tracking-normal transition-colors duration-200 ${styles.name}`}
       >
-        <path d="M32 7C17 7 8 14 8 24c0 5 3 8 8 8C27 32 32 22 32 7Z" />
-        <path d="M6 35c5-9 11-15 19-20" />
-      </svg>
-      <span className="flex flex-col gap-1.5">
-        <span
-          className={`font-serif text-2xl leading-none font-medium whitespace-nowrap ${onDark ? "text-white" : "text-ink"}`}
-        >
-          {site.name}
-        </span>
-        <span className="text-[0.625rem] leading-none tracking-[0.25em] uppercase">
-          {site.location}
-        </span>
+        {site.name}
+      </span>
+      <span
+        className={`font-sans leading-[0.727] font-semibold tracking-[1.55px] uppercase ${styles.location}`}
+      >
+        {site.location}
       </span>
     </Link>
   );

@@ -18,7 +18,7 @@ export function Hero() {
       </HeroVideo>
       <div className="hero-overlay" />
 
-      <div className="container-page relative z-10 px-5 pt-62 pb-18 md:px-6 md:py-8">
+      <div className="container-page relative z-10 pt-62 pb-18 md:py-8">
         <div className="md:max-w-[min(50%,37.5rem)]">
           <p className="label text-ink">Nepal / Yoga for every body</p>
           <h1 className="mt-4 text-hero leading-[1.05] whitespace-nowrap">

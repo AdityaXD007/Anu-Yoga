@@ -4,11 +4,13 @@
 @theme {
   --color-forest: #24483b;
   --color-forest-dark: #1b382e;
+  --color-forest-light: #3f6b5a;
   --color-mist: #eaf1ea;
   --color-cream: #f8f7f2;
   --color-ink: #292f2d;
   --color-body: #52635b;
   --color-sage: #9bbbaa;
+  --color-seafoam: #b9d9d0;
   --color-line: #dde3dc;
   --color-error: #9b2c1f;
 
@@ -82,12 +84,16 @@
   }
 }
 
-/* Page width: 1216px of content plus side padding. */
+/* Page width: 1200px of content plus side padding (20px phones, 32px tablets up). */
 @utility container-page {
   width: 100%;
   max-width: 79rem;
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
 }
 
 @utility section-space {

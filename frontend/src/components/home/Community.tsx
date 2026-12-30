@@ -8,7 +8,7 @@ export function Community() {
         <SectionHeading
           onDark
           number="02"
-          label="Why My Company Yoga"
+          label="Why AnuYoga"
           title="Rooted in care and community"
           description="An inclusive studio, mindful teaching and a local community that makes space for every body."
         />

@@ -10,7 +10,7 @@ export function Notices() {
         <SectionHeading
           number="06"
           label="Studio notices"
-          title="What’s on at My Company Yoga"
+          title="What’s on at AnuYoga"
           description="Check the live schedule for current class times and availability."
         />
         <CardGrid>

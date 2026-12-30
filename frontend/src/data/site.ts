@@ -1,6 +1,6 @@
 // PLACEHOLDERS: replace every value marked TODO with the studio's real details.
 export const site = {
-  name: "My Company Yoga",
+  name: "AnuYoga",
   location: "Nepal",
   description:
     "A welcoming yoga studio in Nepal. Explore yoga classes, meet our teachers and discover your peace.",
