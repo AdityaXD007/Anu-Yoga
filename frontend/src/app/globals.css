@@ -182,3 +182,41 @@
     );
   }
 }
+
+/* Schedule page hero photo.
+   Phones: across the top, fading out before the text.
+   Tablets and small laptops: on the right, fading out towards the text, so
+   that she stays clear of it. Wide screens: the full width. */
+@utility schedule-hero-media {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16rem;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+
+  @media (width >= 48rem) {
+    inset: 0 0 0 32%;
+    height: auto;
+    mask-image: linear-gradient(to right, transparent, #000 35%);
+  }
+
+  @media (width >= 80rem) {
+    inset: 0;
+    mask-image: none;
+  }
+}
+
+/* Soft cream layer over the photo, stronger behind the text on the left. */
+@utility schedule-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgb(248 247 242 / 0.35);
+
+  @media (width >= 48rem) {
+    background: linear-gradient(
+      to right,
+      rgb(248 247 242 / 0.85) 0%,
+      rgb(248 247 242 / 0.7) 40%,
+      rgb(248 247 242 / 0.4) 70%
+    );
+  }
+}
