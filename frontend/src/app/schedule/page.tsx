@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ScheduleHero } from "@/components/schedule/ScheduleHero";
 import { WeekPlanner } from "@/components/schedule/WeekPlanner";
+import { PageHeading } from "@/components/ui/PageHeading";
+import { PageHero } from "@/components/ui/PageHero";
 import { TextLink } from "@/components/ui/TextLink";
 
 export const metadata: Metadata = {
@@ -13,16 +14,19 @@ export const metadata: Metadata = {
 export default function SchedulePage() {
   return (
     <>
-      <ScheduleHero />
+      <PageHero
+        title="Class Schedule"
+        description="Browse the timetable layout for in-studio and online classes. Live class details will be added before launch."
+        image="/images/schedule-hero.jpg"
+        imageClass="object-[60%_31%] xl:object-center"
+        action={{ label: "Book Now", href: "/book" }}
+      />
       <section className="container-page py-14 md:py-19">
-        <p className="label-small text-forest">Weekly planner</p>
-        <h2 className="mt-3 text-[clamp(2.25rem,4vw+0.5rem,3.4375rem)]">
-          Browse the week
-        </h2>
-        <p className="mt-3">
-          Timetable preview only. Example rows show the layout, not scheduled classes or
-          available spots.
-        </p>
+        <PageHeading
+          label="Weekly planner"
+          title="Browse the week"
+          description="Timetable preview only. Example rows show the layout, not scheduled classes or available spots."
+        />
 
         <WeekPlanner />
 

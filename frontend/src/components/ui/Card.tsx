@@ -8,22 +8,29 @@ type CardProps = {
   imagePosition?: string;
   /** Set when the card contains a link: it then lifts under the mouse. */
   hasLink?: boolean;
+  tone?: keyof typeof tones;
+  /** 24px padding at every screen size. */
+  compact?: boolean;
 };
+
+const tones = { white: "bg-white", mist: "bg-mist", cream: "bg-cream" };
 
 const hoverClass =
   "transition-[translate,box-shadow] duration-300 hover:shadow-[0_8px_24px_rgb(36_72_59/0.1)] motion-safe:hover:-translate-y-1";
 
-/** White card. It fills its grid cell, so cards in a row have equal height. */
+/** Card, white by default. It fills its grid cell, so cards in a row have equal height. */
 export function Card({
   children,
   image,
   alt = "",
   imagePosition,
   hasLink = false,
+  tone = "white",
+  compact = false,
 }: CardProps) {
   return (
     <article
-      className={`group/card flex h-full flex-col overflow-hidden rounded-card border border-line bg-white ${hasLink ? hoverClass : ""}`}
+      className={`group/card flex h-full flex-col overflow-hidden rounded-card border border-line ${tones[tone]} ${hasLink ? hoverClass : ""}`}
     >
       {image && (
         <div className="relative aspect-[4/3] shrink-0 overflow-hidden">
@@ -37,7 +44,7 @@ export function Card({
           />
         </div>
       )}
-      <div className="flex flex-1 flex-col p-6 lg:p-7">{children}</div>
+      <div className={`flex flex-1 flex-col p-6 ${compact ? "" : "lg:p-7"}`}>{children}</div>
     </article>
   );
 }

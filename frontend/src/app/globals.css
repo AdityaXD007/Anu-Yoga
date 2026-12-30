@@ -183,11 +183,11 @@
   }
 }
 
-/* Schedule page hero photo.
+/* Photo at the top of inner pages, used by PageHero.
    Phones: across the top, fading out before the text.
-   Tablets and small laptops: on the right, fading out towards the text, so
-   that she stays clear of it. Wide screens: the full width. */
-@utility schedule-hero-media {
+   Tablets and small laptops: on the right, fading out towards the text,
+   which stays easy to read. Wide screens: the full width. */
+@utility page-hero-media {
   position: absolute;
   inset: 0 0 auto;
   height: 16rem;
@@ -206,7 +206,7 @@
 }
 
 /* Soft cream layer over the photo, stronger behind the text on the left. */
-@utility schedule-hero-overlay {
+@utility page-hero-overlay {
   position: absolute;
   inset: 0;
   background: rgb(248 247 242 / 0.35);
