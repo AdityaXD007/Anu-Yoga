@@ -9,6 +9,8 @@ type CardProps = {
   /** Set when the card contains a link: it then lifts under the mouse. */
   hasLink?: boolean;
   tone?: keyof typeof tones;
+  /** 200px high photo, for cards in two columns. */
+  widePhoto?: boolean;
   /** 24px padding at every screen size. */
   compact?: boolean;
 };
@@ -26,6 +28,7 @@ export function Card({
   imagePosition,
   hasLink = false,
   tone = "white",
+  widePhoto = false,
   compact = false,
 }: CardProps) {
   return (
@@ -33,12 +36,18 @@ export function Card({
       className={`group/card flex h-full flex-col overflow-hidden rounded-card border border-line ${tones[tone]} ${hasLink ? hoverClass : ""}`}
     >
       {image && (
-        <div className="relative aspect-[4/3] shrink-0 overflow-hidden">
+        <div
+          className={`relative shrink-0 overflow-hidden ${widePhoto ? "h-[200px]" : "aspect-[4/3]"}`}
+        >
           <Image
             src={image}
             alt={alt}
             fill
-            sizes="(min-width: 1280px) 390px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes={
+              widePhoto
+                ? "(min-width: 1280px) 590px, (min-width: 768px) 50vw, 100vw"
+                : "(min-width: 1280px) 390px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            }
             className={`object-cover ${hasLink ? "transition-transform duration-300 motion-safe:group-hover/card:scale-[1.04]" : ""}`}
             style={{ objectPosition: imagePosition }}
           />

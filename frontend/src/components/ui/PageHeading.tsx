@@ -1,5 +1,5 @@
 type PageHeadingProps = {
-  label: string;
+  label: React.ReactNode;
   title: string;
   description?: string;
 };
