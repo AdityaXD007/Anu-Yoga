@@ -4,18 +4,24 @@ import { useId, useState } from "react";
 
 type Question = { question: string; answer: string };
 
+type QuestionListProps = {
+  questions: Question[];
+  /** Rows 8px apart instead of 12px, with a light green hover. For long lists. */
+  compact?: boolean;
+};
+
 /** Rows that open to show an answer. Several can be open at once. */
-export function QuestionList({ questions }: { questions: Question[] }) {
+export function QuestionList({ questions, compact = false }: QuestionListProps) {
   return (
-    <ul className="space-y-3">
+    <ul className={compact ? "space-y-2" : "space-y-3"}>
       {questions.map((item) => (
-        <QuestionRow key={item.question} {...item} />
+        <QuestionRow key={item.question} compact={compact} {...item} />
       ))}
     </ul>
   );
 }
 
-function QuestionRow({ question, answer }: Question) {
+function QuestionRow({ question, answer, compact }: Question & { compact: boolean }) {
   const id = useId();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -27,7 +33,9 @@ function QuestionRow({ question, answer }: Question) {
           aria-expanded={isOpen}
           aria-controls={id}
           onClick={() => setIsOpen(!isOpen)}
-          className="flex min-h-[54px] w-full items-center justify-between gap-4 px-[18px] py-3 rounded-card text-left text-sm leading-5 font-semibold text-ink focus-visible:-outline-offset-2"
+          className={`flex min-h-[54px] w-full items-center justify-between gap-4 px-[18px] py-3 rounded-card text-left text-sm leading-5 font-semibold text-ink focus-visible:-outline-offset-2 ${
+            compact ? "transition-colors duration-200 hover:bg-mist" : ""
+          }`}
         >
           {question}
           <svg
