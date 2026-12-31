@@ -5,6 +5,7 @@ import { site } from "@/data/site";
 type IntroSectionProps = {
   /** Shown after the studio name, as in "AnuYoga / The practice". */
   label: string;
+  /** Use \n to choose where a new line starts. */
   title: string;
   description: string;
   action?: { label: string; href: string };
@@ -37,7 +38,7 @@ export function IntroSection({
             <span className="normal-case">{site.name}</span>
             {` / ${label}`}
           </p>
-          <Title className="mt-4 text-[2.75rem] lg:text-[3.75rem] xl:text-[4.75rem]">
+          <Title className="mt-4 whitespace-pre-line text-[2.75rem] lg:text-[3.75rem] xl:text-[4.75rem]">
             {title}
           </Title>
           <p className="mt-4 text-[1.0625rem] leading-[26px]">{description}</p>

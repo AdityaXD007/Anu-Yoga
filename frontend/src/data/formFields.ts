@@ -4,6 +4,8 @@ export type EnquiryField = {
   type?: "text" | "email" | "tel";
   autoComplete?: string;
   required?: boolean;
+  /** Accepts only 1, 2, 3... and opens the number keyboard on phones. */
+  wholeNumber?: boolean;
   /** A tall box over the full width, for longer text. */
   multiline?: boolean;
   /** One line over the full width. */
@@ -31,4 +33,10 @@ export const phone: EnquiryField = {
   label: "Phone Number",
   type: "tel",
   autoComplete: "tel",
+};
+
+export const additionalDetails: EnquiryField = {
+  name: "details",
+  label: "Additional Details",
+  multiline: true,
 };

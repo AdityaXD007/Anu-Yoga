@@ -9,7 +9,10 @@ type EnquiryFormProps = {
   title: string;
   fields: EnquiryField[];
   submitLabel?: string;
+  tone?: keyof typeof tones;
 };
+
+const tones = { white: "bg-white", cream: "bg-cream" };
 
 /** Returns what is wrong with a field, or undefined when it is fine. */
 function findError(field: EnquiryField, value: string): string | undefined {
@@ -19,12 +22,16 @@ function findError(field: EnquiryField, value: string): string | undefined {
   if (field.type === "email" && value.trim() !== "" && !isValidEmail(value)) {
     return "Please enter a valid email address, like you@example.com.";
   }
+  if (field.wholeNumber && value.trim() !== "" && !/^[1-9]\d*$/.test(value.trim())) {
+    return "Please enter a whole number, like 4.";
+  }
 }
 
 export function EnquiryForm({
   title,
   fields,
   submitLabel = "Submit enquiry",
+  tone = "white",
 }: EnquiryFormProps) {
   const id = useId();
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -64,7 +71,7 @@ export function EnquiryForm({
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby={`${id}-title`}
-      className="rounded-card border border-line bg-white p-5 md:p-[26px]"
+      className={`rounded-card border border-line p-5 md:p-[26px] ${tones[tone]}`}
     >
       <h2 id={`${id}-title`} className="text-[2.125rem] md:text-[2.5rem]">
         {title}
@@ -107,6 +114,7 @@ export function EnquiryForm({
                 <input
                   {...inputProps}
                   type={field.type ?? "text"}
+                  inputMode={field.wholeNumber ? "numeric" : undefined}
                   className={`${inputClass} h-[47px]`}
                 />
               )}

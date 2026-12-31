@@ -1,5 +1,11 @@
 import { allClasses } from "@/data/classes";
-import { email, fullName, phone, type EnquiryField } from "@/data/formFields";
+import {
+  additionalDetails,
+  email,
+  fullName,
+  phone,
+  type EnquiryField,
+} from "@/data/formFields";
 import { answerPlaceholder } from "@/data/pricing";
 
 export type ClassPage = {
@@ -31,10 +37,10 @@ export type ClassPage = {
   closingTitle: string;
 };
 
-type Photo = { image: string; alt: string; imagePosition?: string };
+export type Photo = { image: string; alt: string; imagePosition?: string };
 
 /** Reuses the photo, description and crop of a card on the Classes page. */
-function photoOf(href: string): Photo {
+export function photoOf(href: string): Photo {
   const item = allClasses.find((yogaClass) => yogaClass.href === href);
   if (!item) throw new Error(`No class with the address ${href}`);
   return { image: item.image, alt: item.alt, imagePosition: item.imagePosition };
@@ -49,12 +55,6 @@ const photos = {
   yin: photoOf("/classes/yin"),
   corporate: photoOf("/classes/corporate"),
   kidsFamily: photoOf("/classes/kids-family"),
-};
-
-const details: EnquiryField = {
-  name: "details",
-  label: "Additional Details",
-  multiline: true,
 };
 
 export const virtualPage: ClassPage = {
@@ -146,7 +146,7 @@ export const privatePage: ClassPage = {
       email,
       phone,
       { name: "sessionType", label: "Session Type" },
-      details,
+      additionalDetails,
     ],
   },
   closingTitle: "Let’s find the right session",
@@ -386,7 +386,7 @@ export const kidsFamilyPage: ClassPage = {
       email,
       phone,
       { name: "childrensAges", label: "Children’s Ages" },
-      details,
+      additionalDetails,
     ],
   },
   closingTitle: "Let’s find the right session",

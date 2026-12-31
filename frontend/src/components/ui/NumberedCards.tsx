@@ -11,6 +11,10 @@ type NumberedCardsProps = {
     title: string;
     description: string;
     link?: { label: string; href: string };
+    /** Small icon above the number. */
+    icon?: React.ReactNode;
+    /** Card colour, white if not given. */
+    tone?: "mist" | "cream";
   }[];
 };
 
@@ -21,8 +25,8 @@ export function NumberedCards({
   onWhite = false,
   items,
 }: NumberedCardsProps) {
-  // An even number of cards looks best in two columns, three in three.
-  const columns = items.length % 2 === 0 ? "" : "lg:grid-cols-3";
+  // Three or six cards fill rows of three. Other numbers look best in twos.
+  const columns = items.length % 3 === 0 ? "lg:grid-cols-3" : "";
 
   return (
     <section className={onWhite ? "bg-white" : ""}>
@@ -32,7 +36,13 @@ export function NumberedCards({
           className={`mt-[34px] grid gap-x-[22px] gap-y-6 md:grid-cols-2 md:gap-y-[34px] ${columns}`}
         >
           {items.map((item, index) => (
-            <Card key={item.title} compact hasLink={Boolean(item.link)}>
+            <Card
+              key={item.title}
+              compact
+              hasLink={Boolean(item.link)}
+              tone={item.tone}
+            >
+              {item.icon && <div className="-mt-1 mb-[22px] text-forest">{item.icon}</div>}
               <p className="label-small text-forest">0{index + 1}</p>
               <h3 className="mt-2 text-[2.125rem]">{item.title}</h3>
               <p className="mt-2 text-sm leading-[22px]">{item.description}</p>
