@@ -7,6 +7,10 @@ type NumberedCardsProps = {
   title: string;
   /** White background instead of cream. */
   onWhite?: boolean;
+  /** Word before each number, as in "Step 01". */
+  numberPrefix?: string;
+  /** Never more than two cards in a row. */
+  twoColumns?: boolean;
   items: {
     title: string;
     description: string;
@@ -15,6 +19,9 @@ type NumberedCardsProps = {
     icon?: React.ReactNode;
     /** Card colour, white if not given. */
     tone?: "mist" | "cream";
+    /** Wide 3:1 photo at the top of the card. */
+    image?: string;
+    alt?: string;
   }[];
 };
 
@@ -23,10 +30,12 @@ export function NumberedCards({
   label,
   title,
   onWhite = false,
+  numberPrefix,
+  twoColumns = false,
   items,
 }: NumberedCardsProps) {
   // Three or six cards fill rows of three. Other numbers look best in twos.
-  const columns = items.length % 3 === 0 ? "lg:grid-cols-3" : "";
+  const columns = items.length % 3 === 0 && !twoColumns ? "lg:grid-cols-3" : "";
 
   return (
     <section className={onWhite ? "bg-white" : ""}>
@@ -41,9 +50,14 @@ export function NumberedCards({
               compact
               hasLink={Boolean(item.link)}
               tone={item.tone}
+              bannerPhoto
+              image={item.image}
+              alt={item.alt}
             >
               {item.icon && <div className="-mt-1 mb-[22px] text-forest">{item.icon}</div>}
-              <p className="label-small text-forest">0{index + 1}</p>
+              <p className="label-small text-forest">
+                {numberPrefix && `${numberPrefix} `}0{index + 1}
+              </p>
               <h3 className="mt-2 text-[2.125rem]">{item.title}</h3>
               <p className="mt-2 text-sm leading-[22px]">{item.description}</p>
               {item.link && (

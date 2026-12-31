@@ -11,6 +11,8 @@ type CardProps = {
   tone?: keyof typeof tones;
   /** 200px high photo, for cards in two columns. */
   widePhoto?: boolean;
+  /** Shows a 3:1 photo whole, so nobody in it is cropped. For two columns. */
+  bannerPhoto?: boolean;
   /** 24px padding at every screen size. */
   compact?: boolean;
 };
@@ -34,22 +36,27 @@ export function Card({
   hasLink = false,
   tone = "white",
   widePhoto = false,
+  bannerPhoto = false,
   compact = false,
 }: CardProps) {
+  const photoShape = bannerPhoto
+    ? "aspect-[3/1]"
+    : widePhoto
+      ? "h-[200px]"
+      : "aspect-[4/3]";
+
   return (
     <article
       className={`group/card flex h-full flex-col overflow-hidden rounded-card border border-line ${tones[tone]} ${hasLink ? cardHover : ""}`}
     >
       {image && (
-        <div
-          className={`relative shrink-0 overflow-hidden ${widePhoto ? "h-[200px]" : "aspect-[4/3]"}`}
-        >
+        <div className={`relative shrink-0 overflow-hidden ${photoShape}`}>
           <Image
             src={image}
             alt={alt}
             fill
             sizes={
-              widePhoto
+              widePhoto || bannerPhoto
                 ? "(min-width: 1280px) 590px, (min-width: 768px) 50vw, 100vw"
                 : "(min-width: 1280px) 390px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             }

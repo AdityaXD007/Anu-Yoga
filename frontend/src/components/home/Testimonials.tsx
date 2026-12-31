@@ -1,5 +1,6 @@
-import { Card, CardGrid } from "@/components/ui/Card";
+import { CardGrid } from "@/components/ui/Card";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { TestimonialCard } from "@/components/ui/TestimonialCard";
 import { TextLink } from "@/components/ui/TextLink";
 import { testimonials } from "@/data/testimonials";
 
@@ -14,17 +15,8 @@ export function Testimonials() {
           description="A few reflections from people who practice with us."
         />
         <CardGrid>
-          {testimonials.map((item) => (
-            <Card key={item.id}>
-              <figure className="flex flex-1 flex-col">
-                <blockquote className="mb-6 font-serif text-[1.75rem] leading-tight font-medium text-ink">
-                  “{item.quote}”
-                </blockquote>
-                <figcaption className="label mt-auto text-forest">
-                  {item.author}
-                </figcaption>
-              </figure>
-            </Card>
+          {testimonials.slice(0, 3).map((item) => (
+            <TestimonialCard key={item.id} quote={item.quote} author={item.author} />
           ))}
         </CardGrid>
         <TextLink href="/testimonials" className="mt-8">
