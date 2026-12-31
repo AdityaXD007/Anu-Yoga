@@ -6,6 +6,8 @@ export type EnquiryField = {
   required?: boolean;
   /** Accepts only 1, 2, 3... and opens the number keyboard on phones. */
   wholeNumber?: boolean;
+  /** Shows a dropdown with these choices. */
+  options?: string[];
   /** A tall box over the full width, for longer text. */
   multiline?: boolean;
   /** One line over the full width. */

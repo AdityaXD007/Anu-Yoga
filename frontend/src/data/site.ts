@@ -7,6 +7,7 @@ export const site = {
   address: "Nepal · Street address to be added", // TODO
   email: null as string | null, // TODO, for example "name@studio.com"
   phone: null as string | null, // TODO, for example "+977 ..."
+  directions: null as string | null, // TODO: link to the studio on a map
   // TODO: full profile addresses. Until then the icons open the Contact page.
   instagram: null as string | null,
   facebook: null as string | null,

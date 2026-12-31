@@ -17,7 +17,9 @@ const tones = { white: "bg-white", cream: "bg-cream" };
 /** Returns what is wrong with a field, or undefined when it is fine. */
 function findError(field: EnquiryField, value: string): string | undefined {
   if (field.required && value.trim() === "") {
-    return `Please enter your ${field.label.toLowerCase()}.`;
+    return field.options
+      ? `Please choose a ${field.label.toLowerCase()}.`
+      : `Please enter your ${field.label.toLowerCase()}.`;
   }
   if (field.type === "email" && value.trim() !== "" && !isValidEmail(value)) {
     return "Please enter a valid email address, like you@example.com.";
@@ -79,11 +81,11 @@ export function EnquiryForm({
       <div className="mt-4 grid gap-x-3.5 gap-y-[18px] md:grid-cols-2">
         {fields.map((field) => {
           const error = errors[field.name];
+          const placeholder = `Enter ${field.label.toLowerCase()}`;
           const inputProps = {
             id: `${id}-${field.name}`,
             name: field.name,
             autoComplete: field.autoComplete,
-            placeholder: `Enter ${field.label.toLowerCase()}`,
             "aria-required": field.required,
             "aria-invalid": Boolean(error),
             "aria-describedby": error ? `${id}-${field.name}-error` : undefined,
@@ -108,11 +110,37 @@ export function EnquiryForm({
               {field.multiline ? (
                 <textarea
                   {...inputProps}
+                  placeholder={placeholder}
                   className={`${inputClass} min-h-[110px] resize-y py-3.5`}
                 />
+              ) : field.options ? (
+                <div className="relative">
+                  <select
+                    {...inputProps}
+                    defaultValue=""
+                    className={`${inputClass} h-[47px] appearance-none pr-10`}
+                  >
+                    <option value="">{placeholder}</option>
+                    {field.options.map((option) => (
+                      <option key={option}>{option}</option>
+                    ))}
+                  </select>
+                  <svg
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-1/2 right-4 size-2.5 -translate-y-1/2 text-ink"
+                  >
+                    <path d="m1.5 3.75 4.5 4.5 4.5-4.5" />
+                  </svg>
+                </div>
               ) : (
                 <input
                   {...inputProps}
+                  placeholder={placeholder}
                   type={field.type ?? "text"}
                   inputMode={field.wholeNumber ? "numeric" : undefined}
                   className={`${inputClass} h-[47px]`}
